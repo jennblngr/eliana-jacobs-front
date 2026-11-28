@@ -62,11 +62,7 @@ function sendEmail(): void {
 			.catch((error) => {
 				console.error(error);
 
-				// EmailJS rejects with { status, text }; a network failure rejects with a regular Error
-				const details: string = error?.text ? `${error.status ?? ""} ${error.text}`.trim() : error?.message ?? String(error);
-
-				errorMessage.value =
-					"An error occurred while sending the email." + "\n" + "\n" + `Don't hesitate to contact me directly by mail: ${CONTACT_EMAIL}.` + "\n" + "\n" + `Details: ${details}`;
+				errorMessage.value = "An error occurred while sending the email." + "\n" + "\n" + `Don't hesitate to contact me directly by mail: ${CONTACT_EMAIL}.`;
 			});
 	}
 }
@@ -266,8 +262,7 @@ function sendEmail(): void {
 
 	&__error-message {
 		margin-top: 30px;
-		white-space: pre-wrap;
-		overflow-wrap: anywhere;
+		white-space: pre;
 	}
 
 	.error {
