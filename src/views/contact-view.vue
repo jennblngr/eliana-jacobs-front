@@ -2,6 +2,7 @@
 import emailjs from "@emailjs/browser";
 import { ref } from "vue";
 
+import { CONTACT_EMAIL } from "@/common/constants";
 import { useMainStore } from "@/store";
 
 import shapeRight from "@/assets/images/shapes/contact-01.png";
@@ -61,7 +62,7 @@ function sendEmail(): void {
 			.catch((error) => {
 				console.error(error);
 
-				errorMessage.value = "An error occurred while sending the email." + "\n" + "\n" + "Don't hesitate to contact me directly by mail: elianajacobs0@gmail.com.";
+				errorMessage.value = "An error occurred while sending the email." + "\n" + "\n" + `Don't hesitate to contact me directly by mail: ${CONTACT_EMAIL}.`;
 			});
 	}
 }
