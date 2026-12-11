@@ -21,7 +21,6 @@ const mainStore = useMainStore();
 				<div class="about__actions">
 					<div class="about__icons">
 						<icon-social-component
-							v-if="mainStore.singleTypes.about.socialNetworks.length"
 							v-for="socialNetwork of mainStore.singleTypes.about.socialNetworks"
 							:key="socialNetwork.id"
 							:icon="['fab', mainStore.socialNetworkIcons[socialNetwork.id]]"

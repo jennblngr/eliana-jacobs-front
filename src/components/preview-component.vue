@@ -32,7 +32,7 @@ const isPreviewingModel = computed<boolean>({
 // #region Functions
 function undisplayedImageOnPreview() {
 	isPreviewingModel.value = false;
-};
+}
 // #endregion
 </script>
 

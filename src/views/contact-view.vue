@@ -159,7 +159,6 @@ function sendEmail(): void {
 					<div class="contact__footer">
 						<div class="contact__icons">
 							<icon-social-component
-								v-if="mainStore.singleTypes.about.socialNetworks.length"
 								v-for="socialNetwork of mainStore.singleTypes.about.socialNetworks"
 								:key="socialNetwork.id"
 								:icon="['fab', mainStore.socialNetworkIcons[socialNetwork.id]]"
