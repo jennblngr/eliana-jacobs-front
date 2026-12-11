@@ -40,7 +40,7 @@ Autres points à connaître :
 - Il n'y a **aucun test**. Des checks verts prouvent seulement que le code se compile, pas que le site s'affiche correctement :
   - changement d'interface : lancer `npm run dev` et vérifier la page concernée dans un navigateur, en largeur mobile et desktop, ainsi que les animations GSAP et les transitions de page si elles sont touchées ;
   - changement de routes : vérifier aussi l'accès direct à l'URL (rechargement de la page), qui passe par le `.htaccess` en production ;
-  - en local, le site lit l'API de production : la lecture est sans risque, mais **un envoi du formulaire de contact part réellement** à la cliente. Ne pas le soumettre pour tester sans l'accord de la personne.
+  - en local, le site lit l'API indiquée par `VITE_API_URL` : en général celle de production, sans risque en lecture. Le formulaire de contact, lui, envoie un **vrai email** via EmailJS : avec les identifiants de production, il arrive au même destinataire que les messages du site. Ne pas le soumettre pour tester sans l'accord de la personne.
 - Dire dans la description de la PR ce qui a été vérifié et ce qui ne l'a pas été.
 
 ## Déploiement
