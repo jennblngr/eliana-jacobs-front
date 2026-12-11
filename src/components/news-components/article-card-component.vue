@@ -41,25 +41,25 @@ function goToTheArticlePage(articleTitle: string): void {
 	>
 		<div
 			class="link--image"
-			@click="goToTheArticlePage(props.article.attributes.title)"
+			@click="goToTheArticlePage(props.article.title)"
 		>
 			<img
 				class="image"
-				:src="props.article.attributes.image.src.data.attributes.url"
+				:src="props.article.image.src.url"
 				alt=""
 			/>
 		</div>
 		<div class="content">
 			<h4
 				class="title title--clamped"
-				@click="goToTheArticlePage(props.article.attributes.title)"
+				@click="goToTheArticlePage(props.article.title)"
 			>
 				<span>
-					{{ props.article.attributes.title }}
+					{{ props.article.title }}
 				</span>
 			</h4>
 			<div class="date">
-				{{ formatDate(props.article.attributes.date.date) }}
+				{{ formatDate(props.article.date.date) }}
 			</div>
 		</div>
 	</div>
@@ -71,25 +71,25 @@ function goToTheArticlePage(articleTitle: string): void {
 	>
 		<div
 			class="link--image"
-			@click="goToTheArticlePage(props.article.attributes.title)"
+			@click="goToTheArticlePage(props.article.title)"
 		>
 			<img
 				class="image"
-				:src="props.article.attributes.image.src.data.attributes.url"
+				:src="props.article.image.src.url"
 				alt=""
 			/>
 		</div>
 		<div class="content">
 			<h4
 				class="title"
-				@click="goToTheArticlePage(props.article.attributes.title)"
+				@click="goToTheArticlePage(props.article.title)"
 			>
 				<span>
-					{{ props.article.attributes.title }}
+					{{ props.article.title }}
 				</span>
 			</h4>
 			<div class="date">
-				{{ formatDate(props.article.attributes.date.date) }}
+				{{ formatDate(props.article.date.date) }}
 			</div>
 		</div>
 	</div>
@@ -101,25 +101,25 @@ function goToTheArticlePage(articleTitle: string): void {
 	>
 		<div
 			class="link--image"
-			@click="goToTheArticlePage(props.article.attributes.title)"
+			@click="goToTheArticlePage(props.article.title)"
 		>
 			<img
 				class="image"
-				:src="props.article.attributes.image.src.data.attributes.url"
-				:alt="props.article.attributes.image.src.data.attributes.alternativeText ?? undefined"
+				:src="props.article.image.src.url"
+				:alt="props.article.image.src.alternativeText ?? undefined"
 			/>
 		</div>
 		<div class="content">
 			<h3
 				class="title"
-				@click="goToTheArticlePage(props.article.attributes.title)"
+				@click="goToTheArticlePage(props.article.title)"
 			>
 				<span>
-					{{ props.article.attributes.title }}
+					{{ props.article.title }}
 				</span>
 			</h3>
 			<div class="date">
-				{{ formatDate(props.article.attributes.date.date) }}
+				{{ formatDate(props.article.date.date) }}
 			</div>
 		</div>
 	</div>
