@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
 import { marked } from "marked";
@@ -40,15 +39,15 @@ const articleSlug = computed<string | undefined>(() => {
 	}
 
 	return articleSlug.length > 0 ? articleSlug[0] : undefined;
-})
+});
 
 const article = computed<Article | null>(() => {
 	if (!mainStore.collectionTypes.news || !articleSlug.value) {
 		return null;
 	}
-	
+
 	mainStore.setArticle(articleSlug.value);
-	
+
 	// Get targeted article content with the slug.
 	return mainStore.collectionTypes.news[articleSlug.value];
 });
@@ -88,8 +87,6 @@ const eventLocation = computed<string | null>(() => {
 });
 
 const eventLocationLink = computed<string>(() => {
-	
-
 	return GOOGLE_MAPS_LINK + eventLocation.value;
 });
 
@@ -110,7 +107,7 @@ async function backToTheNewsPage(): Promise<void> {
 
 // #region Lifecycles
 onMounted(async () => {
-	const articleSlug =  route.params.article;
+	const articleSlug = route.params.article;
 
 	mainStore.setArticle(typeof articleSlug === "string" ? articleSlug : articleSlug[0]);
 });
@@ -223,9 +220,7 @@ onMounted(async () => {
 					</div>
 
 					<div class="article__image">
-						<media-component
-							:media="article.attributes.image"
-						/>
+						<media-component :media="article.attributes.image" />
 					</div>
 				</div>
 			</div>

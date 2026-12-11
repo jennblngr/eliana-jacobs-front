@@ -48,7 +48,7 @@ const props = defineProps<Props>();
 
 // #region Computed
 const projectImage = computed<string>(() => {
-	return props.project.attributes.medias?.length ? props.project.attributes.medias[0].src.data.attributes.url : ""
+	return props.project.attributes.medias?.length ? props.project.attributes.medias[0].src.data.attributes.url : "";
 });
 const imageAlt = computed<string>(() => {
 	return projectImage.value ? `Cover picture of the project ${props.project.attributes.name}` : "There's no picture for this project";
