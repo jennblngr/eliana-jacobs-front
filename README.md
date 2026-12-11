@@ -2,9 +2,7 @@
 
 Site vitrine de l'artiste Eliana Pliskin-Jacobs, en ligne sur [eliana-arts.com](https://eliana-arts.com) : présentation de l'artiste, projets classés par catégorie et filtrables, actualités et formulaire de contact.
 
-<!-- TODO : ajouter une capture d'écran du site, par exemple docs/screenshot.png
-![Page d'accueil du site](docs/screenshot.png)
--->
+![Page d'accueil du site](docs/screenshot.jpg)
 
 Projet client, réalisé en tant que développeuse full-stack et DevOps : site Vue, CMS Strapi, serveur et déploiement continu. Le site est en production et l'artiste en gère elle-même le contenu.
 
