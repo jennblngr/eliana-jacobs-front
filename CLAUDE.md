@@ -40,7 +40,7 @@ Autres points à connaître :
 - Il n'y a **aucun test**. Des checks verts prouvent seulement que le code se compile, pas que le site s'affiche correctement :
   - changement d'interface : lancer `npm run dev` et vérifier la page concernée dans un navigateur, en largeur mobile et desktop, ainsi que les animations GSAP et les transitions de page si elles sont touchées ;
   - changement de routes : vérifier aussi l'accès direct à l'URL (rechargement de la page), qui passe par le `.htaccess` en production ;
-  - en local, le site lit l'API de production : la lecture est sans risque, mais **un envoi du formulaire de contact part réellement** à la cliente. Ne pas le soumettre pour tester sans l'accord de la personne.
+  - en local, le site lit l'API indiquée par `VITE_API_URL` : en général celle de production, sans risque en lecture. Le formulaire de contact, lui, envoie un **vrai email** via EmailJS : avec les identifiants de production, il arrive au même destinataire que les messages du site. Ne pas le soumettre pour tester sans l'accord de la personne.
 - Dire dans la description de la PR ce qui a été vérifié et ce qui ne l'a pas été.
 
 ## Déploiement
@@ -48,8 +48,8 @@ Autres points à connaître :
 - `.github/workflows/ci.yml` : à chaque push sur `main`, relance les checks, construit `dist/` avec les variables GitHub `VITE_*`, l'envoie sur le VPS avec `rsync --delete`, puis vérifie que `https://eliana-arts.com` répond.
 - Côté VPS, Apache sert `/var/www/frontend/dist`. L'utilisateur `deploy` n'a pas de shell : sa clé est limitée par `rrsync` à ce seul dossier. Pour GitHub, la destination `/` désigne donc ce dossier.
 - Secrets et variables GitHub utilisés : `SSH_PRIVATE_KEY` et `SSH_KNOWN_HOSTS` sont des secrets de l'environnement `production`, accessible seulement depuis `main` ; `DEPLOY_HOST`, `DEPLOY_USER` et les `VITE_*` sont des variables du dépôt. Le jeton des workflows est en lecture seule par défaut : un workflow qui a besoin de plus le déclare dans `permissions`. Ajouter une variable `VITE_*` au code implique de l'ajouter aussi dans GitHub **et** dans l'étape `Build` du workflow.
-- Le même VPS fait tourner le Strapi (`/var/www/backend`, lancé par PM2 en root, relancé au démarrage par le service `pm2-root`). Après toute modification des processus PM2, lancer `pm2 save` en root, sinon l'ancienne liste revient au prochain redémarrage.
-- Accès au VPS : par l'alias SSH `client-elianapj` de la machine de la personne (utilisateur `ubuntu`, avec `sudo`). La connexion en root et par mot de passe est désactivée. Rester en lecture seule tant que rien n'est décidé, demander l'accord avant toute modification, et ne jamais faire coller de secret dans la conversation.
+- Le même VPS fait tourner le Strapi. L'accès au serveur et son administration sont décrits dans `CLAUDE.local.md`, non versionné (le dépôt est public) : le demander à la personne s'il manque.
+- Sur le VPS, rester en lecture seule tant que rien n'est décidé, demander l'accord avant toute modification, et ne jamais faire coller de secret dans la conversation.
 
 ## Dépendances
 

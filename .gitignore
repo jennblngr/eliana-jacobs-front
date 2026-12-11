@@ -31,3 +31,6 @@ coverage
 .env
 .env.*
 !.env.example
+
+# Notes locales pour les agents (accès et administration du VPS)
+CLAUDE.local.md
