@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   check:
-    name: Lint, types et build
+    name: Lint, types and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -26,7 +26,7 @@ jobs:
       - name: Lint
         run: npm run lint:check
 
-      - name: Vérification des types
+      - name: Check types
         run: npm run type-check
 
       - name: Build
@@ -41,11 +41,11 @@ jobs:
         with:
           name: dist
           path: dist/
-          include-hidden-files: true # pour le .htaccess
+          include-hidden-files: true # keep the .htaccess
           retention-days: 7
 
   deploy:
-    name: Déploiement sur le VPS
+    name: Deploy to the VPS
     needs: check
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -61,20 +61,20 @@ jobs:
           name: dist
           path: dist/
 
-      - name: Configuration SSH
+      - name: Configure SSH
         run: |
           install -d -m 700 ~/.ssh
           printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
 
-      # Côté serveur, la clé est limitée par rrsync à /var/www/frontend/dist :
-      # la destination "/" correspond donc à ce dossier.
-      - name: Envoi de dist/ avec rsync
+      # On the server, rrsync restricts the key to /var/www/frontend/dist,
+      # so the "/" destination is that folder.
+      - name: Upload dist/ with rsync
         run: |
           rsync -rlptz --delete \
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
             dist/ "${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}:/"
 
-      - name: Vérification du site
+      - name: Check the public site
         run: curl --fail --silent --show-error --output /dev/null https://eliana-arts.com/

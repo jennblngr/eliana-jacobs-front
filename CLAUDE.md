@@ -1,6 +1,6 @@
 # Guide du dépôt
 
-Ce fichier donne à un agent ce qu'il doit savoir avant de modifier le dépôt. Le `README.md` est encore minimal : en cas de doute, c'est ce fichier qui fait référence.
+Ce fichier donne à un agent ce qu'il doit savoir avant de modifier le dépôt. Le `README.md` présente le projet ; pour les règles de travail, c'est ce fichier qui fait référence.
 
 ## Le projet
 
@@ -36,7 +36,7 @@ Autres points à connaître :
 ## Vérifier un changement
 
 - Avant d'ouvrir une PR : `npm run lint`, `npm run type-check`, `npm run build`.
-- Checks d'une PR : `PR title` (format du titre, voir plus bas) et `Lint, types et build` (workflow `CI/CD`, `.github/workflows/ci.yml`).
+- Checks d'une PR : `PR title` (format du titre, voir plus bas) et `Lint, types and build` (workflow `CI/CD`, `.github/workflows/ci.yml`).
 - Il n'y a **aucun test**. Des checks verts prouvent seulement que le code se compile, pas que le site s'affiche correctement :
   - changement d'interface : lancer `npm run dev` et vérifier la page concernée dans un navigateur, en largeur mobile et desktop, ainsi que les animations GSAP et les transitions de page si elles sont touchées ;
   - changement de routes : vérifier aussi l'accès direct à l'URL (rechargement de la page), qui passe par le `.htaccess` en production ;
@@ -64,8 +64,8 @@ Autres points à connaître :
 Les PR sont fusionnées avec un **commit de fusion** qui prend le **titre de la PR** (seule méthode activée sur le dépôt ; la branche est supprimée après la fusion). L'historique de `main` se lit donc ainsi : un commit de fusion qui nomme la PR, suivi de ses commits de développement.
 
 ```
-feature(contact): send contact messages through Brevo      ← commit de fusion = titre de la PR
-chore(contact): read the EmailJS service from VITE_EMAILJS_SERVICE_ID
+feature(contact): tell visitors whether their message was sent    ← commit de fusion = titre de la PR
+feature(contact): show a confirmation once EmailJS accepts the message
 bugfix(contact): show the error message when sending fails
 ```
 

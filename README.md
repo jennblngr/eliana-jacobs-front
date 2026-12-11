@@ -2,9 +2,7 @@
 
 Site vitrine de l'artiste Eliana Pliskin-Jacobs, en ligne sur [eliana-arts.com](https://eliana-arts.com) : présentation de l'artiste, projets classés par catégorie et filtrables, actualités et formulaire de contact.
 
-<!-- TODO : ajouter une capture d'écran du site, par exemple docs/screenshot.png
-![Page d'accueil du site](docs/screenshot.png)
--->
+![Page d'accueil du site](docs/screenshot.jpg)
 
 Projet client, réalisé en tant que développeuse full-stack et DevOps : site Vue, CMS Strapi, serveur et déploiement continu. Le site est en production et l'artiste en gère elle-même le contenu.
 
@@ -67,8 +65,8 @@ Les variables `VITE_*` sont intégrées au JavaScript servi aux visiteurs : elle
 
 Le workflow `.github/workflows/ci.yml` s'exécute sur chaque PR et chaque push sur `main` :
 
-1. **Lint, types et build** : si une étape échoue, rien n'est déployé.
-2. **Déploiement** (sur `main` uniquement) : envoi du build sur le serveur, puis vérification que le site répond.
+1. **Lint, types and build** : si une étape échoue, rien n'est déployé.
+2. **Deploy to the VPS** (sur `main` uniquement) : envoi du build sur le serveur, puis vérification que le site répond.
 
 Les conventions de développement (format des commits et des PR, gestion des dépendances, vérifications) sont décrites dans [`CLAUDE.md`](CLAUDE.md).
 
