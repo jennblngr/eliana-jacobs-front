@@ -36,7 +36,7 @@ Autres points à connaître :
 ## Vérifier un changement
 
 - Avant d'ouvrir une PR : `npm run lint`, `npm run type-check`, `npm run build`.
-- Checks d'une PR : `PR title` (format du titre, voir plus bas) et `Lint, types et build` (workflow `CI/CD`, `.github/workflows/ci.yml`).
+- Checks d'une PR : `PR title` (format du titre, voir plus bas) et `Lint, types and build` (workflow `CI/CD`, `.github/workflows/ci.yml`).
 - Il n'y a **aucun test**. Des checks verts prouvent seulement que le code se compile, pas que le site s'affiche correctement :
   - changement d'interface : lancer `npm run dev` et vérifier la page concernée dans un navigateur, en largeur mobile et desktop, ainsi que les animations GSAP et les transitions de page si elles sont touchées ;
   - changement de routes : vérifier aussi l'accès direct à l'URL (rechargement de la page), qui passe par le `.htaccess` en production ;

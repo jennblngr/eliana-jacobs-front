@@ -65,8 +65,8 @@ Les variables `VITE_*` sont intégrées au JavaScript servi aux visiteurs : elle
 
 Le workflow `.github/workflows/ci.yml` s'exécute sur chaque PR et chaque push sur `main` :
 
-1. **Lint, types et build** : si une étape échoue, rien n'est déployé.
-2. **Déploiement** (sur `main` uniquement) : envoi du build sur le serveur, puis vérification que le site répond.
+1. **Lint, types and build** : si une étape échoue, rien n'est déployé.
+2. **Deploy to the VPS** (sur `main` uniquement) : envoi du build sur le serveur, puis vérification que le site répond.
 
 Les conventions de développement (format des commits et des PR, gestion des dépendances, vérifications) sont décrites dans [`CLAUDE.md`](CLAUDE.md).
 
