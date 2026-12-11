@@ -1,6 +1,6 @@
 # Guide du dépôt
 
-Ce fichier donne à un agent ce qu'il doit savoir avant de modifier le dépôt. Le `README.md` est encore minimal : en cas de doute, c'est ce fichier qui fait référence.
+Ce fichier donne à un agent ce qu'il doit savoir avant de modifier le dépôt. Le `README.md` présente le projet ; pour les règles de travail, c'est ce fichier qui fait référence.
 
 ## Le projet
 
@@ -64,8 +64,8 @@ Autres points à connaître :
 Les PR sont fusionnées avec un **commit de fusion** qui prend le **titre de la PR** (seule méthode activée sur le dépôt ; la branche est supprimée après la fusion). L'historique de `main` se lit donc ainsi : un commit de fusion qui nomme la PR, suivi de ses commits de développement.
 
 ```
-feature(contact): send contact messages through Brevo      ← commit de fusion = titre de la PR
-chore(contact): read the EmailJS service from VITE_EMAILJS_SERVICE_ID
+feature(contact): tell visitors whether their message was sent    ← commit de fusion = titre de la PR
+feature(contact): show a confirmation once EmailJS accepts the message
 bugfix(contact): show the error message when sending fails
 ```
 
