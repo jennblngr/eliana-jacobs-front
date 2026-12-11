@@ -11,15 +11,15 @@
 				class="card__src"
 				:src="projectImage"
 				:alt="imageAlt"
-				@click="onClickProjectCard(props.project.attributes.name)"
+				@click="onClickProjectCard(props.project.name)"
 			/>
 		</div>
 
 		<h2
 			class="card__title"
-			@click="onClickProjectCard(props.project.attributes.name)"
+			@click="onClickProjectCard(props.project.name)"
 		>
-			{{ props.project.attributes.name }}
+			{{ props.project.name }}
 		</h2>
 	</div>
 </template>
@@ -48,10 +48,10 @@ const props = defineProps<Props>();
 
 // #region Computed
 const projectImage = computed<string>(() => {
-	return props.project.attributes.medias?.length ? props.project.attributes.medias[0].src.data.attributes.url : "";
+	return props.project.medias?.length ? props.project.medias[0].src.url : "";
 });
 const imageAlt = computed<string>(() => {
-	return projectImage.value ? `Cover picture of the project ${props.project.attributes.name}` : "There's no picture for this project";
+	return projectImage.value ? `Cover picture of the project ${props.project.name}` : "There's no picture for this project";
 });
 // #endregion
 

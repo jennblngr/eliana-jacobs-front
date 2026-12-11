@@ -57,7 +57,7 @@ const publishedAt = computed<string>(() => {
 		return "";
 	}
 
-	return `Posted ${formatDate(article.value.attributes.publishedAt)}`;
+	return `Posted ${formatDate(article.value.publishedAt)}`;
 });
 
 const eventDate = computed<string>(() => {
@@ -65,25 +65,25 @@ const eventDate = computed<string>(() => {
 		return "";
 	}
 
-	let date = `${formatDate(article.value.attributes.date.date)}, ${formatHour(article.value.attributes.date.start)} `;
+	let date = `${formatDate(article.value.date.date)}, ${formatHour(article.value.date.start)} `;
 
-	if (article.value.attributes.date.end) {
-		date += `to ${formatHour(article.value.attributes.date.end)}`;
+	if (article.value.date.end) {
+		date += `to ${formatHour(article.value.date.end)}`;
 	}
 
 	return date;
 });
 
 const eventLocation = computed<string | null>(() => {
-	if (!article.value || !article.value.attributes.address) {
+	if (!article.value || !article.value.address) {
 		return null;
 	}
 
-	const addressName = article.value.attributes.address.name ? article.value.attributes.address.name + ", " : "";
-	const streetName = article.value.attributes.address.street + ", ";
-	const cp = article.value.attributes.address.cp + ", ";
+	const addressName = article.value.address.name ? article.value.address.name + ", " : "";
+	const streetName = article.value.address.street + ", ";
+	const cp = article.value.address.cp + ", ";
 
-	return `${addressName} ${streetName} ${cp} ${article.value.attributes.address.city}`;
+	return `${addressName} ${streetName} ${cp} ${article.value.address.city}`;
 });
 
 const eventLocationLink = computed<string>(() => {
@@ -95,7 +95,7 @@ const parsedText = computed<string>(() => {
 		return "";
 	}
 
-	return marked(article.value.attributes.text);
+	return marked(article.value.text);
 });
 // #endregion
 
@@ -129,7 +129,7 @@ onMounted(async () => {
 
 					<div class="article__header-text">
 						<h1 class="article__header-title">
-							{{ article.attributes.title }}
+							{{ article.title }}
 						</h1>
 
 						<div class="article__header-date">
@@ -177,7 +177,7 @@ onMounted(async () => {
 							</div>
 
 							<div
-								v-if="article.attributes.email"
+								v-if="article.email"
 								class="article__sidebar-detail"
 							>
 								<img
@@ -185,23 +185,23 @@ onMounted(async () => {
 									:src="emailIcon"
 									alt="Envelop"
 								/>
-								<a :href="`mailto:${article.attributes.email}`">
+								<a :href="`mailto:${article.email}`">
 									<div class="article__sidebar-info">
-										{{ article.attributes.email }}
+										{{ article.email }}
 									</div>
 								</a>
 							</div>
 						</div>
 
 						<button-custom-component
-							v-if="article.attributes.register"
+							v-if="article.register"
 							text="Register by email"
-							:link="'mailto:' + article.attributes.register.email"
+							:link="'mailto:' + article.register.email"
 							:external="true"
 						/>
 
 						<div
-							v-if="article.attributes.website"
+							v-if="article.website"
 							class="article__sidebar-link"
 						>
 							<img
@@ -211,16 +211,16 @@ onMounted(async () => {
 							/>
 							<a
 								class="article__sidebar-info"
-								:href="article.attributes.website"
+								:href="article.website"
 								target="_blank"
 							>
-								{{ article.attributes.website }}
+								{{ article.website }}
 							</a>
 						</div>
 					</div>
 
 					<div class="article__image">
-						<media-component :media="article.attributes.image" />
+						<media-component :media="article.image" />
 					</div>
 				</div>
 			</div>

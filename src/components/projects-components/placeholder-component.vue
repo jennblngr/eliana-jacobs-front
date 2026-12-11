@@ -21,7 +21,7 @@ const imagePlaceholder = computed<string>(() => {
 	}
 
 	// Return an empty string if there's no placeholder image.
-	return selectedCategory.attributes.placeholder.data.attributes.url;
+	return selectedCategory.placeholder.url;
 });
 // #endregion
 </script>

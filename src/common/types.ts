@@ -57,14 +57,10 @@ export interface Media {
 	id: string;
 	link: string | null;
 	src: {
-		data: {
-			attributes: {
-				alternativeText: string | null;
-				mime: string;
-				url: string;
-				formats: Formats;
-			};
-		};
+		alternativeText: string | null;
+		mime: string;
+		url: string;
+		formats: Formats;
 	};
 }
 
@@ -96,107 +92,79 @@ export interface About {
 
 // #region Collection type "News"
 export interface Article {
-	id: string;
-	attributes: {
-		address: {
-			name: string | null;
-			street: string;
-			cp: string;
-			city: string;
-		};
-		date: {
-			date: string;
-			start: string;
-			end: string;
-		};
-		email: string | null;
-		id: string;
-		title: string;
-		publishedAt: string;
-		image: Media;
-		register: {
-			email: string;
-		} | null;
-		text: string;
-		website: string | null;
+	documentId: string;
+	address: {
+		name: string | null;
+		street: string;
+		cp: string;
+		city: string;
 	};
-}
-
-export interface News {
-	id: string;
-	attributes: Article[];
+	date: {
+		date: string;
+		start: string;
+		end: string;
+	};
+	email: string | null;
+	title: string;
+	publishedAt: string;
+	image: Media;
+	register: {
+		email: string;
+	} | null;
+	text: string;
+	website: string | null;
 }
 // #endregion
 
 // #region Collection types "Category"
 export interface Category {
-	id: string;
-	attributes: {
-		id: string;
-		index: number;
-		name: string;
-		placeholder: {
-			data: {
-				attributes: {
-					url: string;
-				};
-			};
-		};
-		types: string[];
-		isLightTheme: boolean;
-		defaultLayout: Layout;
+	documentId: string;
+	index: number;
+	name: string;
+	placeholder: {
+		url: string;
 	};
+	types: { name: string }[];
+	isLightTheme: boolean;
+	defaultLayout: Layout;
 }
 // #endregion
 
 // #region Collection types "Filter"
 export interface Filter {
-	id: string;
-	attributes: {
-		categories: {
-			data: {
-				attributes: {
-					id: string;
-					name: string;
-				};
-			}[];
-		};
-		id: string;
-		image: string;
+	documentId: string;
+	categories: {
+		documentId: string;
 		name: string;
-		layout: Layout;
-		index: number;
-	};
+	}[];
+	image: {
+		url: string;
+		alternativeText: string | null;
+	} | null;
+	name: string;
+	layout: Layout;
+	index: number;
 }
 // #endregion
 
 // #region Collection types "Project"
 export interface Project {
-	id: string;
-	attributes: {
-		categories: {
-			data: {
-				attributes: {
-					name: string;
-				};
-			}[];
-		};
-		date: string;
-		id: string;
-		index: number;
-		link: {
-			src: string;
-		};
-		medias: Media[];
+	documentId: string;
+	categories: {
+		documentId: string;
 		name: string;
-		text: string;
-		type: {
-			data: {
-				attributes: {
-					name: string;
-				};
-			} | null;
-		};
+	}[];
+	date: string;
+	index: number;
+	link: {
+		src: string;
 	};
+	medias: Media[];
+	name: string;
+	text: string;
+	type: {
+		documentId: string;
+		name: string;
+	} | null;
 }
 // #endregion

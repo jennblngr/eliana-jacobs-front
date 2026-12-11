@@ -32,12 +32,12 @@ const isPreviewing = ref<boolean>(false);
 // #endregion
 
 // #region Computed
-const mediaIsImage = computed<boolean>(() => IMAGE_MIMES.test(props.media.src.data.attributes.mime));
-const mediaIsAudio = computed<boolean>(() => AUDIO_MIMES.test(props.media.src.data.attributes.mime));
+const mediaIsImage = computed<boolean>(() => IMAGE_MIMES.test(props.media.src.mime));
+const mediaIsAudio = computed<boolean>(() => AUDIO_MIMES.test(props.media.src.mime));
 const mediaIsVideo = computed<boolean>(() => Boolean(props.media.link));
 
-const mediaSrc = computed<string>(() => (mediaIsImage.value ? props.media.src.data.attributes.url : ""));
-const imageAlt = computed<string | null>(() => (mediaIsImage.value ? props.media.src.data.attributes.alternativeText : ""));
+const mediaSrc = computed<string>(() => (mediaIsImage.value ? props.media.src.url : ""));
+const imageAlt = computed<string | null>(() => (mediaIsImage.value ? props.media.src.alternativeText : ""));
 const mediaLink = computed<string | null>(() => props.media.link);
 
 const youTubeVideoLink = computed<string>(() => {

@@ -221,14 +221,14 @@ let tooltipText = ref<string>("");
 // #region Computed
 const categoryNames = computed<string[]>(() => {
 	return mainStore.sortedCategories.reduce((acc: string[], category) => {
-		acc.push(category.attributes.name ?? "");
+		acc.push(category.name ?? "");
 
 		return acc;
 	}, []);
 });
 const categoriesImages = computed<string[]>(() => {
 	return mainStore.sortedCategories.reduce((acc: string[], category) => {
-		acc.push(category.attributes.placeholder.data.attributes.url ? category.attributes.placeholder.data.attributes.url : "/");
+		acc.push(category.placeholder.url ? category.placeholder.url : "/");
 
 		return acc;
 	}, []);
