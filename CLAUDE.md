@@ -48,7 +48,7 @@ Autres points à connaître :
 - `.github/workflows/ci.yml` : à chaque push sur `main`, relance les checks, construit `dist/` avec les variables GitHub `VITE_*`, l'envoie sur le VPS avec `rsync --delete`, puis vérifie que `https://eliana-arts.com` répond.
 - Côté VPS, Apache sert `/var/www/frontend/dist`. La clé SSH de l'utilisateur `deploy` est limitée par `rrsync` à ce seul dossier et ne permet aucune autre commande. Pour GitHub, la destination `/` désigne donc ce dossier.
 - Secrets et variables GitHub utilisés : `SSH_PRIVATE_KEY` et `SSH_KNOWN_HOSTS` sont des secrets de l'environnement `production`, accessible seulement depuis `main` ; `DEPLOY_HOST`, `DEPLOY_USER` et les `VITE_*` sont des variables du dépôt. Le jeton des workflows est en lecture seule par défaut : un workflow qui a besoin de plus le déclare dans `permissions`. Ajouter une variable `VITE_*` au code implique de l'ajouter aussi dans GitHub **et** dans l'étape `Build` du workflow.
-- Le même VPS fait tourner le Strapi. L'accès au serveur et son administration sont décrits dans `CLAUDE.local.md`, non versionné (le dépôt est public) : le demander à la personne s'il manque.
+- Le même VPS fait tourner le Strapi. L'accès au serveur et son administration sont décrits dans le dépôt privé `jennblngr/infra-notes`, fiche `eliana-arts/server.md` (pas ici : ce dépôt est public). Le cloner à côté de celui-ci et lire la fiche avant toute opération sur le serveur ; s'il n'est pas accessible, le demander à la personne. Toute modification faite sur le serveur se reporte dans cette fiche.
 - Sur le VPS, rester en lecture seule tant que rien n'est décidé, demander l'accord avant toute modification, et ne jamais faire coller de secret dans la conversation.
 
 ## Dépendances
