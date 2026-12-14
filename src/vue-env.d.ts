@@ -6,7 +6,6 @@ interface ImportMeta {
 	readonly env: ImportMetaEnv;
 }
 
-declare module "marked";
 declare module "*.png";
 declare module "*.svg";
 declare module "*.jpeg";

@@ -95,7 +95,7 @@ const parsedText = computed<string>(() => {
 		return "";
 	}
 
-	return marked(article.value.text);
+	return marked.parse(article.value.text, { async: false });
 });
 // #endregion
 
