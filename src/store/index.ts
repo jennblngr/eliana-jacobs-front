@@ -4,11 +4,9 @@ import { computed, reactive, toRefs } from "vue";
 import type { DocumentNode } from "graphql";
 
 import graphqlClient from "@/utils/graphql";
-import { flattenStrapi4 } from "@/utils/flattenStrapi4";
 import { slugifyString } from "@/utils/slugify";
 
 import { COLLECTION_TYPE_CATEGORIES_QUERY, COLLECTION_TYPE_NEWS_QUERY, COLLECTION_TYPE_FILTERS_QUERY, SINGLE_TYPE_ABOUT_QUERY, COLLECTION_TYPE_PROJECTS_QUERY } from "@/requests";
-import * as STRAPI_4_QUERIES from "@/requests/strapi-4";
 import { ThemeName } from "@/common/enums";
 import type { State, About, Article, Category, Filter, Project } from "@/common/types";
 
@@ -27,32 +25,10 @@ function indexByName<T>(entries: T[], getName: (entry: T) => string): Record<str
 	}, {});
 }
 
-// The API moves from Strapi 4 to Strapi 5, which answers in another format.
-// Until the upgrade is deployed, a failed Strapi 5 query falls back to the
-// Strapi 4 one, whose answer is flattened to the Strapi 5 format. To delete
-// after the upgrade, with src/requests/strapi-4.ts and flattenStrapi4.
-let apiIsStrapi4: boolean | null = null;
+async function queryContent<T>(field: string, query: DocumentNode): Promise<T> {
+	const response = await graphqlClient.query({ query });
 
-async function queryContent<T>(field: string, query: DocumentNode, strapi4Query: DocumentNode): Promise<T> {
-	if (apiIsStrapi4 !== true) {
-		try {
-			const response = await graphqlClient.query({ query });
-			apiIsStrapi4 = false;
-
-			return response.data[field];
-		} catch (error) {
-			if (apiIsStrapi4 === false) {
-				throw error;
-			}
-
-			console.debug("[app] the API does not answer in the Strapi 5 format, trying Strapi 4:", error);
-		}
-	}
-
-	const response = await graphqlClient.query({ query: strapi4Query });
-	apiIsStrapi4 = true;
-
-	return flattenStrapi4(response.data[field]) as T;
+	return response.data[field];
 }
 // #endregion
 
@@ -176,19 +152,19 @@ export const useMainStore = defineStore("main", () => {
 	async function getData(): Promise<void> {
 		console.debug("[app] data initialization...");
 
-		state.singleTypes.about = await queryContent<About>("about", SINGLE_TYPE_ABOUT_QUERY, STRAPI_4_QUERIES.SINGLE_TYPE_ABOUT_QUERY);
+		state.singleTypes.about = await queryContent<About>("about", SINGLE_TYPE_ABOUT_QUERY);
 		console.debug("[app] single type - about:", state.singleTypes.about);
 
-		const news = await queryContent<Article[]>("news", COLLECTION_TYPE_NEWS_QUERY, STRAPI_4_QUERIES.COLLECTION_TYPE_NEWS_QUERY);
+		const news = await queryContent<Article[]>("news", COLLECTION_TYPE_NEWS_QUERY);
 		state.collectionTypes.news = indexByName(news, (article) => article.title);
 
-		const categories = await queryContent<Category[]>("categories", COLLECTION_TYPE_CATEGORIES_QUERY, STRAPI_4_QUERIES.COLLECTION_TYPE_CATEGORIES_QUERY);
+		const categories = await queryContent<Category[]>("categories", COLLECTION_TYPE_CATEGORIES_QUERY);
 		state.collectionTypes.categories = indexByName(categories, (category) => category.name);
 
-		const filters = await queryContent<Filter[]>("types", COLLECTION_TYPE_FILTERS_QUERY, STRAPI_4_QUERIES.COLLECTION_TYPE_FILTERS_QUERY);
+		const filters = await queryContent<Filter[]>("types", COLLECTION_TYPE_FILTERS_QUERY);
 		state.collectionTypes.filters = indexByName(filters, (filter) => filter.name);
 
-		const projects = await queryContent<Project[]>("projects", COLLECTION_TYPE_PROJECTS_QUERY, STRAPI_4_QUERIES.COLLECTION_TYPE_PROJECTS_QUERY);
+		const projects = await queryContent<Project[]>("projects", COLLECTION_TYPE_PROJECTS_QUERY);
 		state.collectionTypes.projects = indexByName(projects, (project) => project.name);
 
 		console.debug("[app] collection type - news:", news);
