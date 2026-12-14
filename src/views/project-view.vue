@@ -27,7 +27,7 @@
 					<p
 						v-if="project.text"
 						class="project__text"
-						v-html="marked.parse(project.text)"
+						v-html="marked.parse(project.text, { async: false })"
 					/>
 
 					<div
