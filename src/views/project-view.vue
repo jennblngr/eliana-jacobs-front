@@ -106,7 +106,8 @@ const filterSlug = computed<string | undefined>(() => {
 		return filterSlug;
 	}
 
-	return filterSlug.length > 0 ? filterSlug[0] : undefined;
+	// Undefined on the route without a filter (/projects/:category/project/:project).
+	return filterSlug?.length > 0 ? filterSlug[0] : undefined;
 });
 
 const project = computed<Project | null>(() => {
@@ -126,10 +127,11 @@ function changeImageFocused({ index }: { index: number }): void {
 
 // Clicking on the "Back" arrow takes the user back to the page of the projects.
 async function backOnProjectsPage(): Promise<void> {
-	if (!categorySlug.value || !filterSlug.value) {
+	if (!categorySlug.value) {
 		return;
 	}
 
+	// Without a filter in the URL, keep the one setCategory selects.
 	mainStore.setCategory(categorySlug.value);
 	mainStore.setFilter(filterSlug.value);
 
@@ -160,11 +162,10 @@ onMounted(async () => {
 
 	const categorySlug = route.params.category;
 	const projectSlug = route.params.project;
-	const filterSlug = route.params.filter;
 
 	mainStore.setCategory(typeof categorySlug === "string" ? categorySlug : categorySlug[0]);
 	mainStore.setProject(typeof projectSlug === "string" ? projectSlug : projectSlug[0]);
-	mainStore.setFilter(typeof filterSlug === "string" ? filterSlug : filterSlug[0]);
+	mainStore.setFilter(filterSlug.value);
 });
 // Remove listener on the window resizing.
 onUnmounted(() => {
