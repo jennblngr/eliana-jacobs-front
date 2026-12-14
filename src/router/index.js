@@ -75,7 +75,7 @@ const router = createRouter({
 	],
 });
 
-router.beforeEach(async (to, from, next) => {
+router.beforeEach(async (to, from) => {
 	const store = useMainStore();
 
 	if (PROJECTS_CATEGORY_ROUTE_NAMES.includes(from.name) && !PROJECTS_CATEGORY_ROUTE_NAMES.includes(to.name)) {
@@ -87,14 +87,11 @@ router.beforeEach(async (to, from, next) => {
 
 		store.setIsLoading(false);
 		console.debug("[app] data initialized.");
-		next();
 	} catch (error) {
 		store.setIsLoading(false);
 		store.setErrorMessage("An error occurred while retrieving the data.");
 
 		console.error(error);
-
-		next();
 	}
 });
 

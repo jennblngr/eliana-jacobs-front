@@ -6,7 +6,7 @@ Ce fichier donne à un agent ce qu'il doit savoir avant de modifier le dépôt. 
 
 Site vitrine de l'artiste Eliana Pliskin-Jacobs, **en production** sur `https://eliana-arts.com`. C'est le site d'une cliente : chaque PR fusionnée sur `main` est déployée aussitôt, et ce que voient les visiteurs doit rester fiable.
 
-- Frontend seul, Node 24 (`.nvmrc`). Vue 3.2 (composants `<script setup lang="ts">`), Vite 8, Vue Router 4, Pinia, SASS, GSAP.
+- Frontend seul, Node 24 (`.nvmrc`). Vue 3.5 (composants `<script setup lang="ts">`), Vite 8, Vue Router 5, Pinia, SASS, GSAP.
 - Le contenu vient d'un Strapi (dépôt `eliana-jacobs-cms`), interrogé en GraphQL via Apollo sur `https://api.eliana-arts.com` (`src/utils/graphql.ts`, requêtes dans `src/requests`). Strapi 5 répond à plat : les champs d'une entrée sont directement sur l'objet, sans `data` ni `attributes`, et une entrée est identifiée par `documentId` ; les types du contenu sont dans `src/common/types.ts`. Toute évolution du contenu ou de son modèle se fait côté Strapi, pas ici.
 - Le formulaire de contact envoie les messages avec EmailJS (`src/views/contact-view.vue`).
 
@@ -55,6 +55,7 @@ Autres points à connaître :
 
 - Les versions sont **fixées exactement** dans `package.json` (pas de `^` ni de `~`) : installer avec `npm install --save-exact`.
 - Il n'y a pas de Dependabot : les mises à jour se font à la main, une PR par sujet.
+- TypeScript reste en 6.x : TypeScript 7 est le compilateur natif, sans l'API JavaScript dont `vue-tsc` et `typescript-eslint` ont besoin. Le passer en 7 quand ces deux outils le prendront en charge.
 - Mise à jour majeure : lire le changelog, mettre à jour ensemble les paquets qui vont de pair (un paquet et ses `@types/…`, `vue` et `vue-tsc`, `vite` et `@vitejs/plugin-vue`), vérifier avec `npm ls <paquet>` qu'une seule version est installée, puis vérifier le site dans un navigateur comme décrit plus haut.
 - `@emailjs/browser` tire `@typescript-eslint` en version 5 : `@typescript-eslint/parser` reste donc en 5.x tant que cette dépendance n'est pas mise à jour ou remplacée.
 - `package-lock.json` ne se modifie jamais à la main. Après un conflit ou une fusion, le régénérer avec `npm install`, puis vérifier qu'un second `npm install --package-lock-only` ne le modifie plus.
