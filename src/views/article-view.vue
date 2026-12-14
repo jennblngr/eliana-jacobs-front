@@ -238,7 +238,8 @@ onMounted(async () => {
 <style scoped lang="scss">
 .article {
 	min-height: 100vh;
-	background: radial-gradient(circle at 81.06% 22.22%, #110f10, transparent 80%), radial-gradient(circle at 0.33% 9.55%, #110f10, transparent 60%),
+	background:
+		radial-gradient(circle at 81.06% 22.22%, #110f10, transparent 80%), radial-gradient(circle at 0.33% 9.55%, #110f10, transparent 60%),
 		radial-gradient(circle at 79% 46%, #110f10, transparent 90%), radial-gradient(circle at 95.11% 84.11%, #110f10, transparent 100%),
 		radial-gradient(circle at 63% 90.45%, #205251, transparent 31%), radial-gradient(circle at 50% 50%, #205251, #205251 100%);
 
