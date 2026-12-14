@@ -96,7 +96,8 @@ const news = computed<Article[]>(() => {
 <style scoped lang="scss">
 .news {
 	padding-bottom: 0;
-	background: radial-gradient(circle at 27.28% 77.78%, #110f10, transparent 55%), radial-gradient(circle at 14.11% 26.17%, #110f10, transparent 100%),
+	background:
+		radial-gradient(circle at 27.28% 77.78%, #110f10, transparent 55%), radial-gradient(circle at 14.11% 26.17%, #110f10, transparent 100%),
 		radial-gradient(circle at 87.39% 82.76%, #110f10, transparent 100%), radial-gradient(circle at 63.61% 15.89%, #205251, transparent 100%),
 		radial-gradient(circle at 59.06% 87.12%, #110f10, transparent 100%), radial-gradient(circle at 50% 50%, #110f10, #110f10 100%);
 
