@@ -1,6 +1,11 @@
 @use "./vars";
 @import "../../../node_modules/destyle.css/destyle.min.css";
 
+// Font Awesome 7 gives every icon a fixed width by default: keep each icon's own width, as in version 6.
+:root {
+	--fa-width: auto;
+}
+
 html {
 	overflow-x: hidden;
 	font-size: calc(7px + 0.8vw);;
