@@ -146,7 +146,7 @@ async function onClickGlobalLink(src: string) {
 </script>
 
 <style scoped lang="scss">
-@import "../assets/styles/transitions";
+@use "../assets/styles/transitions";
 
 // Navbar
 .navbar {

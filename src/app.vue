@@ -59,7 +59,7 @@ const mainStore = useMainStore();
 </template>
 
 <style lang="scss">
-@import "./assets/styles/transitions.scss";
+@use "./assets/styles/transitions";
 
 .main__container {
 	min-width: 100vw;
