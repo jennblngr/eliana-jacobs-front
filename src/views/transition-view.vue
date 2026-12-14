@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, onMounted } from "vue";
 
 import { useRoute, useRouter } from "vue-router";
 import { useMainStore } from "@/store";
 
 import { slugifyString } from "@/utils/slugify";
+import type { Filter } from "@/common/types";
 
 // #region Dependencies
 const route = useRoute();
@@ -13,8 +14,12 @@ const router = useRouter();
 const mainStore = useMainStore();
 // #endregion
 
-// #region Data
-const filtersLength = ref<number>(mainStore.filtersBySelectedCategory.length);
+// #region Computed
+// Computed: the category, hence its filters, is only selected once mounted.
+const filtersLength = computed<number>(() => mainStore.filtersBySelectedCategory.length);
+
+// Same order as the filters of the projects page.
+const sortedFilters = computed<Filter[]>(() => [...mainStore.filtersBySelectedCategory].sort((filterA, filterB) => filterA.index - filterB.index));
 // #endregion
 
 // #region Functions
@@ -29,10 +34,9 @@ async function onClickFilter(filterName: string) {
 // #region Lifecycles
 onMounted(async () => {
 	const categorySlug = route.params.category;
-	const filterSlug = route.params.filter;
 
+	// This route has no filter parameter: setCategory selects the filter.
 	mainStore.setCategory(typeof categorySlug === "string" ? categorySlug : categorySlug[0]);
-	mainStore.setFilter(typeof filterSlug === "string" ? filterSlug : filterSlug[0]);
 });
 // #endregion
 </script>
@@ -41,18 +45,18 @@ onMounted(async () => {
 	<div class="transition">
 		<div class="transition__filters">
 			<div
-				v-for="filter of mainStore.filtersBySelectedCategory"
+				v-for="filter of sortedFilters"
 				:key="filter.documentId"
 				class="transition__filter"
 			>
 				<div
-					v-if="filter"
+					v-if="filter.image"
 					class="transition__filter-image"
 					@click="onClickFilter(filter.name)"
 				>
 					<img
 						class="transition__filter-src"
-						:src="filter.image?.url ?? ''"
+						:src="filter.image.url"
 						alt=""
 					/>
 				</div>
@@ -75,6 +79,7 @@ onMounted(async () => {
 	width: 100vw;
 	min-height: 100vh;
 	background-color: var(--color-white);
+	color: var(--color-black);
 	padding: var(--padding-page-mobile);
 
 	&__filters {
