@@ -26,9 +26,9 @@ const mainStore = useMainStore();
 			class="gallery__image"
 		>
 			<img
-				v-if="IMAGE_MIMES.test(image.src.data.attributes.mime)"
-				:src="image.src.data.attributes.formats?.thumbnail ? image.src.data.attributes.formats.thumbnail.url : image.src.data.attributes.url"
-				:alt="image.src.data.attributes.alternativeText ?? undefined"
+				v-if="IMAGE_MIMES.test(image.src.mime)"
+				:src="image.src.formats?.thumbnail ? image.src.formats.thumbnail.url : image.src.url"
+				:alt="image.src.alternativeText ?? undefined"
 				@click.stop="() => props.onClick({ index })"
 			/>
 

@@ -9,45 +9,45 @@
 			<div class="project__container">
 				<div class="project__content">
 					<h1 class="project__title">
-						{{ project.attributes.name }}
+						{{ project.name }}
 					</h1>
 
 					<div class="project__date">
-						{{ project.attributes.date }}
+						{{ project.date }}
 					</div>
 
 					<button-custom-component
-						v-if="project.attributes.link?.src"
-						:link="project.attributes.link.src"
+						v-if="project.link?.src"
+						:link="project.link.src"
 						text="Website"
 						:external="true"
 						class="button--visit"
 					/>
 
 					<p
-						v-if="project.attributes.text"
+						v-if="project.text"
 						class="project__text"
-						v-html="marked.parse(project.attributes.text)"
+						v-html="marked.parse(project.text)"
 					/>
 
 					<div
-						v-if="project.attributes.medias.length > 1"
+						v-if="project.medias.length > 1"
 						class="project__images"
 					>
 						<gallery-component
-							:images="project.attributes.medias"
+							:images="project.medias"
 							:on-click="changeImageFocused"
 						/>
 					</div>
 				</div>
 
 				<div
-					v-if="project.attributes.medias[mainStore.app.focusedImageIndex]"
+					v-if="project.medias[mainStore.app.focusedImageIndex]"
 					class="project__highlight"
 				>
 					<media-component
-						:media="project.attributes.medias[mainStore.app.focusedImageIndex]"
-						:copyright="project.attributes.medias[mainStore.app.focusedImageIndex].copyright"
+						:media="project.medias[mainStore.app.focusedImageIndex]"
+						:copyright="project.medias[mainStore.app.focusedImageIndex].copyright"
 						:has-preview="true"
 					/>
 				</div>

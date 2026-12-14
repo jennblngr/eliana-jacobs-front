@@ -17,13 +17,13 @@
 			>
 				<div
 					v-for="filter of filters"
-					:key="filter.id"
+					:key="filter.documentId"
 					class="projects__filter"
-					:class="{ 'projects__filter--active': slugifyString(filter.attributes.name) === mainStore.selected.filter }"
-					@click="onSelectFilter(filter.attributes.name)"
+					:class="{ 'projects__filter--active': slugifyString(filter.name) === mainStore.selected.filter }"
+					@click="onSelectFilter(filter.name)"
 				>
 					<span>
-						{{ filter.attributes.name }}
+						{{ filter.name }}
 					</span>
 				</div>
 			</div>
@@ -63,7 +63,7 @@
 					>
 						<card-component
 							v-for="project of mainStore.sortedProjects"
-							:key="project.id"
+							:key="project.documentId"
 							:project="project"
 						/>
 					</div>
@@ -114,11 +114,11 @@ const filters = computed<Filter[]>(() => {
 	}
 
 	return [...mainStore.filtersBySelectedCategory].sort((filterA, filterB) => {
-		if (filterA.attributes.index < filterB.attributes.index) {
+		if (filterA.index < filterB.index) {
 			return -1;
 		}
 
-		if (filterA.attributes.index > filterB.attributes.index) {
+		if (filterA.index > filterB.index) {
 			return 1;
 		}
 
@@ -140,9 +140,9 @@ const layout = computed<Layout>(() => {
 	}
 
 	const selectedCategory = mainStore.collectionTypes.categories?.[mainStore.selected.category];
-	const selectedFilter = mainStore.filtersBySelectedCategory.find((filter) => slugifyString(filter.attributes.name) === mainStore.selected.filter);
+	const selectedFilter = mainStore.filtersBySelectedCategory.find((filter) => slugifyString(filter.name) === mainStore.selected.filter);
 
-	return selectedFilter?.attributes.layout ?? selectedCategory?.attributes.defaultLayout ?? Layout.LIST;
+	return selectedFilter?.layout ?? selectedCategory?.defaultLayout ?? Layout.LIST;
 });
 
 const medias = computed<Media[]>(() => {
@@ -153,9 +153,9 @@ const medias = computed<Media[]>(() => {
 	return shuffleArray(
 		mainStore.sortedProjects.reduce((acc: Media[], project) => {
 			acc.push(
-				...project.attributes.medias.map((media) => ({
+				...project.medias.map((media) => ({
 					...media,
-					type: slugifyString(project.attributes.type.data?.attributes.name ?? "All"),
+					type: slugifyString(project.type?.name ?? "All"),
 				})),
 			);
 

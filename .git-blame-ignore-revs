@@ -1,0 +1,5 @@
+# Formatting-only commits, ignored by git blame:
+# git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# refactoring: format the project card and article view with prettier
+8e4dde5ed121cc0581852ddb35bc62f380f080a5

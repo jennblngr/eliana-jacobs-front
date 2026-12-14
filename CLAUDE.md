@@ -7,7 +7,7 @@ Ce fichier donne à un agent ce qu'il doit savoir avant de modifier le dépôt. 
 Site vitrine de l'artiste Eliana Pliskin-Jacobs, **en production** sur `https://eliana-arts.com`. C'est le site d'une cliente : chaque PR fusionnée sur `main` est déployée aussitôt, et ce que voient les visiteurs doit rester fiable.
 
 - Frontend seul, Node 24 (`.nvmrc`). Vue 3.2 (composants `<script setup lang="ts">`), Vite 3, Vue Router 4, Pinia, SASS, GSAP.
-- Le contenu vient d'un Strapi (dépôt `eliana-jacobs-cms`), interrogé en GraphQL via Apollo sur `https://api.eliana-arts.com` (`src/utils/graphql.ts`, requêtes dans `src/requests`). Toute évolution du contenu ou de son modèle se fait côté Strapi, pas ici.
+- Le contenu vient d'un Strapi (dépôt `eliana-jacobs-cms`), interrogé en GraphQL via Apollo sur `https://api.eliana-arts.com` (`src/utils/graphql.ts`, requêtes dans `src/requests`). Strapi 5 répond à plat : les champs d'une entrée sont directement sur l'objet, sans `data` ni `attributes`, et une entrée est identifiée par `documentId` ; les types du contenu sont dans `src/common/types.ts`. Toute évolution du contenu ou de son modèle se fait côté Strapi, pas ici.
 - Le formulaire de contact envoie les messages avec EmailJS (`src/views/contact-view.vue`).
 
 Organisation de `src/` :

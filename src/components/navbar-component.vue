@@ -72,12 +72,12 @@
 				<div class="navbar__links">
 					<div
 						v-for="category of mainStore.sortedCategories"
-						:key="category.id"
+						:key="category.documentId"
 						class="navbar__link"
-						@click="onClickCategoryLink(category.attributes.name)"
+						@click="onClickCategoryLink(category.name)"
 					>
 						<span class="navbar__link-text">
-							{{ category.attributes.name }}
+							{{ category.name }}
 						</span>
 					</div>
 				</div>

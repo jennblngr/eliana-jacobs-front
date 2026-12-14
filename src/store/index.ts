@@ -1,18 +1,58 @@
 import { defineStore } from "pinia";
 import { computed, reactive, toRefs } from "vue";
 
+import type { DocumentNode } from "graphql";
+
 import graphqlClient from "@/utils/graphql";
+import { flattenStrapi4 } from "@/utils/flattenStrapi4";
 import { slugifyString } from "@/utils/slugify";
 
 import { COLLECTION_TYPE_CATEGORIES_QUERY, COLLECTION_TYPE_NEWS_QUERY, COLLECTION_TYPE_FILTERS_QUERY, SINGLE_TYPE_ABOUT_QUERY, COLLECTION_TYPE_PROJECTS_QUERY } from "@/requests";
+import * as STRAPI_4_QUERIES from "@/requests/strapi-4";
 import { ThemeName } from "@/common/enums";
-import type { State, Article, Category, Filter, Project } from "@/common/types";
+import type { State, About, Article, Category, Filter, Project } from "@/common/types";
 
 // #region Helpers
 function getSocialNetworkNameFromLink(link: string): string {
 	const hostnameParts = new URL(link).hostname.split(".");
 
 	return hostnameParts.length >= 2 ? hostnameParts[hostnameParts.length - 2] : hostnameParts[0];
+}
+
+function indexByName<T>(entries: T[], getName: (entry: T) => string): Record<string, T> {
+	return entries.reduce((acc: Record<string, T>, entry: T) => {
+		acc[slugifyString(getName(entry))] = entry;
+
+		return acc;
+	}, {});
+}
+
+// The API moves from Strapi 4 to Strapi 5, which answers in another format.
+// Until the upgrade is deployed, a failed Strapi 5 query falls back to the
+// Strapi 4 one, whose answer is flattened to the Strapi 5 format. To delete
+// after the upgrade, with src/requests/strapi-4.ts and flattenStrapi4.
+let apiIsStrapi4: boolean | null = null;
+
+async function queryContent<T>(field: string, query: DocumentNode, strapi4Query: DocumentNode): Promise<T> {
+	if (apiIsStrapi4 !== true) {
+		try {
+			const response = await graphqlClient.query({ query });
+			apiIsStrapi4 = false;
+
+			return response.data[field];
+		} catch (error) {
+			if (apiIsStrapi4 === false) {
+				throw error;
+			}
+
+			console.debug("[app] the API does not answer in the Strapi 5 format, trying Strapi 4:", error);
+		}
+	}
+
+	const response = await graphqlClient.query({ query: strapi4Query });
+	apiIsStrapi4 = true;
+
+	return flattenStrapi4(response.data[field]) as T;
 }
 // #endregion
 
@@ -64,7 +104,7 @@ export const useMainStore = defineStore("main", () => {
 	// #region Other getters
 	const sortedCategories = computed<Category[]>(() => {
 		return categories.value.sort((category1, category2) => {
-			if (category1.attributes.index < category2.attributes.index) {
+			if (category1.index < category2.index) {
 				return -1;
 			} else {
 				return 1;
@@ -75,25 +115,25 @@ export const useMainStore = defineStore("main", () => {
 	const sortedProjects = computed<Project[]>(() => {
 		return projects.value
 			.filter((project) => {
-				return project.attributes.categories.data.some((category) => slugifyString(category.attributes.name) === state.selected.category);
+				return project.categories.some((category) => slugifyString(category.name) === state.selected.category);
 			})
 			.filter((project) => {
 				if (state.selected.filter === "all") {
 					return true;
 				}
 
-				if (!project.attributes.type.data) {
+				if (!project.type) {
 					return false;
 				}
 
-				return slugifyString(project.attributes.type.data.attributes.name) === state.selected.filter;
+				return slugifyString(project.type.name) === state.selected.filter;
 			})
 			.sort((projectA, projectB) => {
-				if (projectA.attributes.index < projectB.attributes.index) {
+				if (projectA.index < projectB.index) {
 					return -1;
 				}
 
-				if (projectA.attributes.index > projectB.attributes.index) {
+				if (projectA.index > projectB.index) {
 					return 1;
 				}
 
@@ -106,7 +146,7 @@ export const useMainStore = defineStore("main", () => {
 			return [];
 		}
 
-		return filters.value.filter((filter) => filter.attributes.categories.data.some((category) => slugifyString(category.attributes.name) === state.selected.category));
+		return filters.value.filter((filter) => filter.categories.some((category) => slugifyString(category.name) === state.selected.category));
 	});
 
 	const socialNetworkIcons = computed<Record<string, string>>(() => {
@@ -119,7 +159,7 @@ export const useMainStore = defineStore("main", () => {
 	// #endregion
 
 	const lightTheme = computed<boolean>(() => {
-		return Boolean(state.collectionTypes.categories?.[state.selected.category]?.attributes.isLightTheme);
+		return Boolean(state.collectionTypes.categories?.[state.selected.category]?.isLightTheme);
 	});
 
 	const themeMustBeLight = computed<boolean>(() => {
@@ -136,42 +176,25 @@ export const useMainStore = defineStore("main", () => {
 	async function getData(): Promise<void> {
 		console.debug("[app] data initialization...");
 
-		const responseSingleTypeAbout = await graphqlClient.query({ query: SINGLE_TYPE_ABOUT_QUERY });
-		console.debug("[app] single type - about:", responseSingleTypeAbout);
-		state.singleTypes.about = responseSingleTypeAbout.data.about.data.attributes;
+		state.singleTypes.about = await queryContent<About>("about", SINGLE_TYPE_ABOUT_QUERY, STRAPI_4_QUERIES.SINGLE_TYPE_ABOUT_QUERY);
+		console.debug("[app] single type - about:", state.singleTypes.about);
 
-		const responseCollectionTypeNews = await graphqlClient.query({ query: COLLECTION_TYPE_NEWS_QUERY });
-		state.collectionTypes.news = responseCollectionTypeNews.data.news.data.reduce((acc: Record<string, Article>, article: Article) => {
-			acc[slugifyString(article.attributes.title)] = article;
+		const news = await queryContent<Article[]>("news", COLLECTION_TYPE_NEWS_QUERY, STRAPI_4_QUERIES.COLLECTION_TYPE_NEWS_QUERY);
+		state.collectionTypes.news = indexByName(news, (article) => article.title);
 
-			return acc;
-		}, {});
+		const categories = await queryContent<Category[]>("categories", COLLECTION_TYPE_CATEGORIES_QUERY, STRAPI_4_QUERIES.COLLECTION_TYPE_CATEGORIES_QUERY);
+		state.collectionTypes.categories = indexByName(categories, (category) => category.name);
 
-		const responseCollectionTypeCategories = await graphqlClient.query({ query: COLLECTION_TYPE_CATEGORIES_QUERY });
-		state.collectionTypes.categories = responseCollectionTypeCategories.data.categories.data.reduce((acc: Record<string, Category>, category: Category) => {
-			acc[slugifyString(category.attributes.name)] = category;
+		const filters = await queryContent<Filter[]>("types", COLLECTION_TYPE_FILTERS_QUERY, STRAPI_4_QUERIES.COLLECTION_TYPE_FILTERS_QUERY);
+		state.collectionTypes.filters = indexByName(filters, (filter) => filter.name);
 
-			return acc;
-		}, {});
+		const projects = await queryContent<Project[]>("projects", COLLECTION_TYPE_PROJECTS_QUERY, STRAPI_4_QUERIES.COLLECTION_TYPE_PROJECTS_QUERY);
+		state.collectionTypes.projects = indexByName(projects, (project) => project.name);
 
-		const responseCollectionTypeFilters = await graphqlClient.query({ query: COLLECTION_TYPE_FILTERS_QUERY });
-		state.collectionTypes.filters = responseCollectionTypeFilters.data.types.data.reduce((acc: Record<string, Filter>, filter: Filter) => {
-			acc[slugifyString(filter.attributes.name)] = filter;
-
-			return acc;
-		}, {});
-
-		const responseProjects = await graphqlClient.query({ query: COLLECTION_TYPE_PROJECTS_QUERY });
-		state.collectionTypes.projects = responseProjects.data.projects.data.reduce((acc: Record<string, Project>, project: Project) => {
-			acc[slugifyString(project.attributes.name)] = project;
-
-			return acc;
-		}, {});
-
-		console.debug("[app] collection type - news:", responseCollectionTypeNews);
-		console.debug("[app] collection type - categories:", responseCollectionTypeCategories);
-		console.debug("[app] collection type - filters:", responseCollectionTypeFilters);
-		console.debug("[app] collection type - projects:", responseProjects);
+		console.debug("[app] collection type - news:", news);
+		console.debug("[app] collection type - categories:", categories);
+		console.debug("[app] collection type - filters:", filters);
+		console.debug("[app] collection type - projects:", projects);
 	}
 	// #endregion
 
@@ -189,7 +212,7 @@ export const useMainStore = defineStore("main", () => {
 		const filterName = window.localStorage.getItem("filter");
 
 		// If there's a filter stored, use it only if it belongs to the newly selected category.
-		const isFilterValidForCategory = filtersBySelectedCategory.value.some((filter) => slugifyString(filter.attributes.name) === filterName);
+		const isFilterValidForCategory = filtersBySelectedCategory.value.some((filter) => slugifyString(filter.name) === filterName);
 
 		if (filterName && isFilterValidForCategory) {
 			setFilter(filterName);
@@ -198,12 +221,12 @@ export const useMainStore = defineStore("main", () => {
 		}
 
 		if (filtersBySelectedCategory.value.length) {
-			const hasAllFilter = filtersBySelectedCategory.value.find((filter) => filter.attributes.name === "All");
+			const hasAllFilter = filtersBySelectedCategory.value.find((filter) => filter.name === "All");
 
 			if (hasAllFilter) {
-				setFilter(slugifyString(hasAllFilter.attributes.name));
+				setFilter(slugifyString(hasAllFilter.name));
 			} else {
-				setFilter(slugifyString(filtersBySelectedCategory.value[0].attributes.name));
+				setFilter(slugifyString(filtersBySelectedCategory.value[0].name));
 			}
 		} else {
 			setFilter("all");

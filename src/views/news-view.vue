@@ -18,7 +18,7 @@ const news = computed<Article[]>(() => {
 	const newsList: Article[] = Object.values(mainStore.collectionTypes.news ?? {});
 
 	return newsList.sort((article1, article2) => {
-		return new Date(article2.attributes.date.date).getTime() - new Date(article1.attributes.date.date).getTime();
+		return new Date(article2.date.date).getTime() - new Date(article1.date.date).getTime();
 	});
 });
 // #endregion
@@ -47,7 +47,7 @@ const news = computed<Article[]>(() => {
 						<div class="news__column">
 							<article-card
 								v-for="article of news.slice(1, 4)"
-								:key="article.id"
+								:key="article.documentId"
 								:article="article"
 								:size="Size.SMALL"
 							/>
@@ -61,7 +61,7 @@ const news = computed<Article[]>(() => {
 					<div class="news__articles">
 						<article-card
 							v-for="article of news"
-							:key="article.id"
+							:key="article.documentId"
 							:article="article"
 							:size="Size.MEDIUM"
 						/>

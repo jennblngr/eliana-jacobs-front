@@ -42,25 +42,25 @@ onMounted(async () => {
 		<div class="transition__filters">
 			<div
 				v-for="filter of mainStore.filtersBySelectedCategory"
-				:key="filter.id"
+				:key="filter.documentId"
 				class="transition__filter"
 			>
 				<div
 					v-if="filter"
 					class="transition__filter-image"
-					@click="onClickFilter(filter.attributes.name)"
+					@click="onClickFilter(filter.name)"
 				>
 					<img
 						class="transition__filter-src"
-						:src="filter.attributes.image || ''"
+						:src="filter.image?.url ?? ''"
 						alt=""
 					/>
 				</div>
 				<h2
 					class="transition__filter-name"
-					@click="onClickFilter(filter.attributes.name)"
+					@click="onClickFilter(filter.name)"
 				>
-					{{ filter.attributes.name }}
+					{{ filter.name }}
 				</h2>
 			</div>
 		</div>

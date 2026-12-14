@@ -3,43 +3,35 @@ import gql from "graphql-tag";
 const COLLECTION_TYPE_NEWS_QUERY = gql`
 	query News {
 		news(pagination: { limit: 100 }) {
-			data {
-				id
-				attributes {
-					address {
-						name
-						street
-						cp
-						city
-					}
-					date {
-						date
-						start
-						end
-					}
-					email
-					image {
-						src {
-							data {
-								attributes {
-									url
-									alternativeText
-									mime
-								}
-							}
-						}
-						copyright
-						link
-					}
-					publishedAt
-					register {
-						src
-					}
-					text
-					title
-					website
-				}
+			documentId
+			address {
+				name
+				street
+				cp
+				city
 			}
+			date {
+				date
+				start
+				end
+			}
+			email
+			image {
+				src {
+					url
+					alternativeText
+					mime
+				}
+				copyright
+				link
+			}
+			publishedAt
+			register {
+				src
+			}
+			text
+			title
+			website
 		}
 	}
 `;
@@ -47,29 +39,17 @@ const COLLECTION_TYPE_NEWS_QUERY = gql`
 const COLLECTION_TYPE_CATEGORIES_QUERY = gql`
 	query Categories {
 		categories {
-			data {
-				attributes {
-					index
-					name
-					placeholder {
-						data {
-							attributes {
-								url
-							}
-						}
-					}
-					isLightTheme
-					types {
-						data {
-							attributes {
-								name
-							}
-						}
-					}
-					defaultLayout
-				}
-				id
+			documentId
+			index
+			name
+			placeholder {
+				url
 			}
+			isLightTheme
+			types {
+				name
+			}
+			defaultLayout
 		}
 	}
 `;
@@ -77,30 +57,18 @@ const COLLECTION_TYPE_CATEGORIES_QUERY = gql`
 const COLLECTION_TYPE_FILTERS_QUERY = gql`
 	query Types {
 		types {
-			data {
-				id
-				attributes {
-					index
-					name
-					categories {
-						data {
-							id
-							attributes {
-								name
-							}
-						}
-					}
-					image {
-						data {
-							attributes {
-								url
-								alternativeText
-							}
-						}
-					}
-					layout
-				}
+			documentId
+			index
+			name
+			categories {
+				documentId
+				name
 			}
+			image {
+				url
+				alternativeText
+			}
+			layout
 		}
 	}
 `;
@@ -108,48 +76,32 @@ const COLLECTION_TYPE_FILTERS_QUERY = gql`
 const COLLECTION_TYPE_PROJECTS_QUERY = gql`
 	query Projects {
 		projects(pagination: { limit: 100 }) {
-			data {
-				id
-				attributes {
-					index
-					categories {
-						data {
-							attributes {
-								name
-							}
-							id
-						}
-					}
-					date
-					link {
-						src
-					}
-					medias {
-						copyright
-						link
-						src {
-							data {
-								attributes {
-									alternativeText
-									mime
-									url
-									formats
-								}
-							}
-						}
-						id
-					}
-					name
-					text
-					type {
-						data {
-							id
-							attributes {
-								name
-							}
-						}
-					}
+			documentId
+			index
+			categories {
+				documentId
+				name
+			}
+			date
+			link {
+				src
+			}
+			medias {
+				copyright
+				link
+				src {
+					alternativeText
+					mime
+					url
+					formats
 				}
+				id
+			}
+			name
+			text
+			type {
+				documentId
+				name
 			}
 		}
 	}
@@ -158,33 +110,25 @@ const COLLECTION_TYPE_PROJECTS_QUERY = gql`
 const SINGLE_TYPE_ABOUT_QUERY = gql`
 	query About {
 		about {
-			data {
-				attributes {
-					title
-					socialNetworks {
-						id
-						link
+			title
+			socialNetworks {
+				id
+				link
+			}
+			cvLink
+			practices {
+				id
+				title
+				text
+				image {
+					id
+					src {
+						url
+						alternativeText
+						mime
 					}
-					cvLink
-					practices {
-						id
-						title
-						text
-						image {
-							id
-							src {
-								data {
-									attributes {
-										url
-										alternativeText
-										mime
-									}
-								}
-							}
-							copyright
-							link
-						}
-					}
+					copyright
+					link
 				}
 			}
 		}
