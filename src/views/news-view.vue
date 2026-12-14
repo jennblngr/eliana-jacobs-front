@@ -17,8 +17,15 @@ const mainStore = useMainStore();
 const news = computed<Article[]>(() => {
 	const newsList: Article[] = Object.values(mainStore.collectionTypes.news ?? {});
 
+	// Most recent event first. Several events on the same day: the latest
+	// start first, then the latest published, so that their order no longer
+	// depends on the order the API returns them in.
 	return newsList.sort((article1, article2) => {
-		return new Date(article2.date.date).getTime() - new Date(article1.date.date).getTime();
+		return (
+			new Date(article2.date.date).getTime() - new Date(article1.date.date).getTime() ||
+			(article2.date.start ?? "").localeCompare(article1.date.start ?? "") ||
+			article2.publishedAt.localeCompare(article1.publishedAt)
+		);
 	});
 });
 // #endregion
