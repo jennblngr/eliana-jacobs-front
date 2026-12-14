@@ -116,5 +116,5 @@ Chacun décrit **son étape précise**, plus concrète que le titre de la PR. Un
 ## Lint et formatage
 
 - Avant chaque commit, lancer `npm run lint` et corriger les erreurs signalées. La CI refuse une PR qui a une erreur ESLint ou de type.
-- ESLint ne vérifie que la qualité du code (`eslint:recommended`, `plugin:vue/vue3-essential`) ; la mise en forme relève de Prettier (`.prettierrc.cjs` : tabulations, guillemets doubles, 180 caractères, un attribut par ligne).
+- ESLint ne vérifie que la qualité du code (`eslint.config.js` : règles recommandées de `@eslint/js` et `flat/essential` de `eslint-plugin-vue`, TypeScript lu par `typescript-eslint`) ; la mise en forme relève de Prettier (`.prettierrc.cjs` : tabulations, guillemets doubles, 180 caractères, un attribut par ligne).
 - Prettier n'a pas encore de script ni de check en CI, et une douzaine de fichiers de `src/` ne le respectent pas. Formater avec Prettier les fichiers que l'on modifie, mais ne jamais mélanger un reformatage massif avec un changement de code : le reformatage va dans un commit à part, qui ne contient rien d'autre, et son hash est ajouté à `.git-blame-ignore-revs` dans le commit suivant.
