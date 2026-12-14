@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { ApolloClient, InMemoryCache } from "@apollo/client/core";
-import { DefaultApolloClient } from "@vue/apollo-composable";
-import { provide } from "vue";
 import { RouterView } from "vue-router";
 
 import { useMainStore } from "@/store";
@@ -14,17 +11,6 @@ import ErrorComponent from "@/components/shared-components/error-component.vue";
 
 // #region Dependencies
 const mainStore = useMainStore();
-// #endregion
-
-// #region Data
-const apolloClient = new ApolloClient({
-	uri: "https://eliana-jacobs-back.herokuapp.com/graphql",
-	cache: new InMemoryCache(),
-});
-// #endregion
-
-// #region Providers
-provide(DefaultApolloClient, apolloClient);
 // #endregion
 </script>
 
