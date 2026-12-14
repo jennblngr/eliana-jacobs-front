@@ -1,6 +1,15 @@
 @use "./vars";
 @import "../../../node_modules/destyle.css/destyle.min.css";
 
+// destyle.css 4 sets min-width: 0 on every element, which lets flex items
+// shrink below their content (the article sidebar, its icons). Keep the
+// browser default, as with destyle.css 3, so the layout does not change.
+*,
+::before,
+::after {
+	min-width: auto;
+}
+
 // Font Awesome 7 gives every icon a fixed width by default: keep each icon's own width, as in version 6.
 :root {
 	--fa-width: auto;
