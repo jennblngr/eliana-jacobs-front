@@ -26,7 +26,11 @@ function indexByName<T>(entries: T[], getName: (entry: T) => string): Record<str
 }
 
 async function queryContent<T>(field: string, query: DocumentNode): Promise<T> {
-	const response = await graphqlClient.query({ query });
+	const response = await graphqlClient.query<Record<string, T>>({ query });
+
+	if (!response.data) {
+		throw new Error(`No data returned for "${field}"`);
+	}
 
 	return response.data[field];
 }
