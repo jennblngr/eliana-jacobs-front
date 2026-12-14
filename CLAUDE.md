@@ -57,7 +57,6 @@ Autres points à connaître :
 - Il n'y a pas de Dependabot : les mises à jour se font à la main, une PR par sujet.
 - TypeScript reste en 6.x : TypeScript 7 est le compilateur natif, sans l'API JavaScript dont `vue-tsc` et `typescript-eslint` ont besoin. Le passer en 7 quand ces deux outils le prendront en charge.
 - Mise à jour majeure : lire le changelog, mettre à jour ensemble les paquets qui vont de pair (un paquet et ses `@types/…`, `vue` et `vue-tsc`, `vite` et `@vitejs/plugin-vue`), vérifier avec `npm ls <paquet>` qu'une seule version est installée, puis vérifier le site dans un navigateur comme décrit plus haut.
-- `@emailjs/browser` tire `@typescript-eslint` en version 5 : `@typescript-eslint/parser` reste donc en 5.x tant que cette dépendance n'est pas mise à jour ou remplacée.
 - `package-lock.json` ne se modifie jamais à la main. Après un conflit ou une fusion, le régénérer avec `npm install`, puis vérifier qu'un second `npm install --package-lock-only` ne le modifie plus.
 
 ## Commits et pull requests
